@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Job - Detailed Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Find Job <span style="font-size:0.8rem; font-weight:normal;">(Beta)</span></div>
+        <div class="nav-links">
+            <button onclick="showSection('auth-section')" id="homeBtn">Home</button>
+            <button onclick="logout()" id="logoutBtn" style="display:none;">Logout</button>
+        </div>
+    </nav>
+
+    <section id="auth-section" class="container active">
+        <div class="auth-box">
+            <h2>Who are you?</h2>
+            <div class="role-selection">
+                <button class="btn primary" onclick="login('employer')">
+                    <i class="fa-solid fa-building"></i> Employer<br>(I want to Hire)
+                </button>
+                <button class="btn secondary" onclick="login('seeker')">
+                    <i class="fa-solid fa-user"></i> Job Seeker<br>(I want a Job)
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section id="employer-section" class="container hidden">
+        <h2>Employer: Post a Job</h2>
+        <div class="card">
+            <form id="postJobForm">
+                <div class="row">
+                    <div class="form-group">
+                        <label>Company Name</label>
+                        <input type="text" id="empCompany" placeholder="Ex: Tata Motors" required>
+                    </div>
+                    <div class="form-group">
+                        <label>City</label>
+                        <input type="text" id="empCity" placeholder="Ex: Mumbai" required>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label>Required Skill</label>
+                        <input type="text" id="empSkill" placeholder="Ex: Driving, Coding, Sales" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Exp. Level</label>
+                        <select id="empExp">
+                            <option value="Fresher">Fresher</option>
+                            <option value="Experienced">Experienced</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label>Salary Offered</label>
+                        <input type="text" id="empSalary" placeholder="Ex: 15000/month" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Time for Duty</label>
+                        <input type="text" id="empTime" placeholder="Ex: 9 AM to 6 PM" required>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label>Age Preference</label>
+                        <input type="text" id="empAge" placeholder="Ex: 20-30 Years">
+                    </div>
+                    <div class="form-group">
+                        <label>No. of Employees Needed</label>
+                        <input type="number" id="empCount" placeholder="Ex: 5">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn primary">Post Job</button>
+            </form>
+        </div>
+        
+        <h3>Your Active Jobs</h3>
+        <div id="employerJobList" class="job-list"></div>
+    </section>
+
+    <section id="seeker-section" class="container hidden">
+        <h2>Job Seeker Profile & Jobs</h2>
+        
+        <div class="card profile-card">
+            <h3><i class="fa-solid fa-id-card"></i> Your Profile</h3>
+            <div class="row">
+                <div class="form-group">
+                    <label>Phone No</label>
+                    <input type="tel" id="seekerPhone" placeholder="Your Mobile No">
+                </div>
+                <div class="form-group">
+                    <label>Your Age</label>
+                    <input type="number" id="seekerAge" placeholder="Ex: 24">
+                </div>
+            </div>
+            <div class="row">
+                <div class="form-group">
+                    <label>City</label>
+                    <input type="text" id="seekerCity" placeholder="Your City">
+                </div>
+                <div class="form-group">
+                    <label>Preference</label>
+                    <select id="seekerType">
+                        <option value="Full Time">Full Time</option>
+                        <option value="Part Time">Part Time</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row">
+                <div class="form-group">
+                    <label>Your Skill</label>
+                    <input type="text" id="seekerSkill" placeholder="Ex: Accountant">
+                </div>
+                <div class="form-group">
+                    <label>I want to do (Role)</label>
+                    <input type="text" id="seekerRole" placeholder="Ex: Manager">
+                </div>
+            </div>
+            <button onclick="saveProfile()" class="btn secondary">Save Profile</button>
+        </div>
+
+        <h3>Available Jobs For You</h3>
+        <div id="seekerJobList" class="job-list"></div>
+    </section>
+
+    <script type="module" src="script.js"></script>
+
+</body>
+</html>
